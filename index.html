@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCraft (QC) - Trivia App</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-content">
+
+    <div class="container main-card-container">
+        <!-- 1. HOME SCREEN (Category Selection) -->
+        <div id="home-screen" class="quiz-card p-5 text-center shadow">
+            <h1 class="brand-title mb-2">QuizCraft</h1>
+            <p class="brand-subtitle mb-5">Test your knowledge. One question at a time.</p>
+            
+            <h5 class="text-uppercase text-muted small-title mb-4">Choose a Category</h5>
+            
+            <div class="row g-3 justify-content-center mb-5" id="categories-grid">
+                <div class="col-md-6">
+                    <button class="btn btn-category w-100 py-3" data-category="General Knowledge">General Knowledge</button>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn btn-category w-100 py-3" data-category="Science">Science</button>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn btn-category w-100 py-3" data-category="History">History</button>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn btn-category w-100 py-3" data-category="Sports">Sports</button>
+                </div>
+            </div>
+
+            <button id="start-quiz-btn" class="btn btn-action px-5 py-3 disabled">Start Quiz &rarr;</button>
+            <div class="mt-4 text-muted footer-info small">10 Questions &bull; Multiple Choice &bull; No Sign-up Needed</div>
+        </div>
+
+        <!-- 2. QUESTION SCREEN -->
+        <div id="question-screen" class="quiz-card p-5 shadow d-none">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted fw-bold" id="question-number">Question 1 of 5</span>
+                <span class="badge score-badge px-3 py-2" id="live-score">Score: 0</span>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress mb-5" style="height: 8px;">
+                <div id="quiz-progress" class="progress-bar custom-progress" role="progressbar" style="width: 0%"></div>
+            </div>
+
+            <div class="quiz-content-box p-4 mb-4">
+                <span class="text-uppercase text-purple fw-bold small d-block mb-2" id="current-category-name">SCIENCE</span>
+                <h3 class="question-text" id="question-text">Which planet is known as the "Red Planet"?</h3>
+            </div>
+
+            <!-- Options Grid (Flexbox/Grid inspired layout) -->
+            <div class="row g-3 mb-4" id="options-container">
+                <!-- Dynamically generated via JS -->
+            </div>
+
+            <div class="text-end">
+                <button id="next-question-btn" class="btn btn-action px-5 py-3 d-none">Next Question &rarr;</button>
+            </div>
+        </div>
+
+        <!-- 3. RESULT SCREEN -->
+        <div id="result-screen" class="quiz-card p-5 text-center shadow d-none">
+            <div class="result-circle-container mb-4">
+                <div class="result-box d-flex align-items-center justify-content-center">
+                    <span id="final-score-ratio">0/0</span>
+                </div>
+            </div>
+            
+            <h2 class="result-heading mb-2" id="result-status">Great Job!</h2>
+            <p class="text-muted mb-5" id="result-feedback">You scored higher than 80% of players.</p>
+
+            <div class="row g-3 justify-content-center border-top pt-4 mb-4">
+                <div class="col-6 col-md-4">
+                    <div class="small text-muted">Correct</div>
+                    <div class="fw-bold text-success fs-4" id="stats-correct">0</div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="small text-muted">Incorrect</div>
+                    <div class="fw-bold text-danger fs-4" id="stats-incorrect">0</div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="small text-muted">Category</div>
+                    <div class="fw-bold text-purple fs-4" id="stats-category">-</div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 justify-content-center">
+                <button id="play-again-btn" class="btn btn-action px-4 py-3">Play Again</button>
+                <button id="change-category-btn" class="btn btn-secondary px-4 py-3 btn-category">Change Category</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* Custom variables for styling */
+:root {
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --bg-light: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+}
+
+.min-vh-content {
+    min-height: 100vh;
+}
+
+/* Card Container with smooth transition fade-in */
+.quiz-card {
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    max-width: 750px;
+    width: 100%;
+    margin: auto;
+    border: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Titles & Typography */
+.brand-title {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 2.5rem;
+}
+
+.brand-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.text-purple {
+    color: var(--primary-color);
+}
+
+/* Custom Buttons (Category selection) */
+.btn-category {
+    background-color: #f1f5f9;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    color: var(--text-main);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-category:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-category.active {
+    background-color: #fff;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+/* Main Action Button */
+.btn-action {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 16px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    background-color: var(--primary-hover);
+    color: white;
+}
+
+/* Progress bar styling */
+.custom-progress {
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.score-badge {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Options / Choices styling */
+.option-btn {
+    background-color: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    text-align: left;
+    padding: 16px 20px;
+    width: 100%;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+
+/* Feedback Classes for JavaScript interaction */
+.option-btn.correct-choice {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+    border-color: var(--success-color) !important;
+    color: var(--success-color) !important;
+    font-weight: 600;
+}
+
+.option-btn.incorrect-choice {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    border-color: var(--danger-color) !important;
+    color: var(--danger-color) !important;
+}
+
+/* Result Screen Circular Score Box */
+.result-box {
+    width: 120px;
+    height: 120px;
+    border: 8px solid var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.result-heading {
+    font-weight: 700;
+    color: var(--text-main);
+}
